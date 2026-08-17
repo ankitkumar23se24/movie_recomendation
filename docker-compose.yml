@@ -1,0 +1,18 @@
+services:
+  movie-recommender:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      # Your movies.csv lives here — edit it on the host, no rebuild needed.
+      - ./data:/app/data
+      # ChromaDB's persisted index. Keeping this as a volume means the
+      # embeddings survive `docker compose down` / restarts, so you don't
+      # re-embed every movie on every container start.
+      - ./chroma_db:/app/chroma_db
+    environment:
+      # Optional: set a Hugging Face token to avoid the "unauthenticated
+      # requests" warning and get higher download rate limits.
+      # - HF_TOKEN=your_token_here
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped

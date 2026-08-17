@@ -1,0 +1,12 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+notebooks/
+README.md
+.streamlit/
+.env
+*.log
+chroma_db/
